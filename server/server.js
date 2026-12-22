@@ -65,7 +65,7 @@ app.get("/api", (req, res) => {
 
 // ─── POST /contact ─────────────────────────────────────────────────────────────
 // Validates input and saves a new contact message to MongoDB
-app.post("/contact", contactLimiter, async (req, res) => {
+app.post("/contact", contactLimiter, async (req, res, next) => {
   const { name, email, message } = req.body;
 
   // Presence check
