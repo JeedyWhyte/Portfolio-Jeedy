@@ -30,6 +30,8 @@ Portfolio-Jeedy/
 │   ├── index.html
 │   ├── style.css
 │   ├── script.js
+│   ├── scene.js             # Ocean and island background (WebGL)
+│   ├── projects.json        # GitHub repos, refreshed daily by a GitHub Action
 │   └── cursor.css
 │
 └── server/                  # Backend (Node.js / Express)

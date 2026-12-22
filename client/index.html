@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dusk">
 
 <head>
     <meta charset="UTF-8">
@@ -7,262 +7,212 @@
     <meta name="description"
         content="Jerry-Bassey Bryan — Backend Developer specializing in secure APIs, databases, and scalable systems.">
     <title>Jerry-Bassey Bryan | Backend Developer</title>
+    <!-- Set the theme before first paint so the page never flashes the wrong one -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) { }
+            document.documentElement.dataset.theme = saved === 'night' ? 'night' : 'dusk';
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="cursor.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <canvas id="scene" aria-hidden="true"></canvas>
 
     <!-- Custom cursor -->
-    <div id="cursor"></div>
-    <div id="cursor-ring"></div>
+    <div id="cursor" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
 
-    <div class="wrapper">
+    <header class="side">
+        <div class="identity">
+            <h1>Jerry-Bassey Bryan</h1>
+            <p>Backend Developer</p>
+        </div>
+        <nav class="nav" aria-label="Main">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="socials">
+            <a href="https://github.com/JeedyWhyte" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+                    class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://x.com/JeedyWhyte" target="_blank" rel="noopener noreferrer" aria-label="X"><i
+                    class="fab fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/bryan-jerry-bassey-83a64b2a5/" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:bryanaghogho@outlook.com" aria-label="Email"><i class="fas fa-envelope"
+                    aria-hidden="true"></i></a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night">
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+            <span id="themeLabel">Night</span>
+        </button>
+    </header>
 
-        <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
-        <aside class="sidebar">
-
-            <div class="profile-wrap">
-                <div class="avatar-frame">
-                    <div class="avatar-placeholder"><img src="profile.jpg" alt="Jerry-Bassey Bryan"></div>
-                </div>
-                <h1 class="name">Jerry-Bassey<br /><span>Bryan</span></h1>
-                <div class="role-badge">Backend Developer</div>
-                <div class="location">
-                    <i class="fas fa-location-dot" style="font-size:10px;color:var(--muted)"></i>
-                    Rivers State, Nigeria
-                </div>
+    <main>
+        <section class="hero" id="top">
+            <h2>Backend Engineer &amp;&nbsp;Builder</h2>
+            <p>I build the invisible infrastructure that powers great products — secure APIs, resilient databases, and
+                systems engineered to scale. Based in Rivers State, Nigeria.</p>
+            <div class="hero-actions">
+                <a class="btn" href="#projects">See projects</a>
+                <a class="text-link" href="#contact">Get in touch</a>
             </div>
+        </section>
 
-            <nav class="nav">
-                <a href="#about" class="active"><i class="fas fa-user"></i> About</a>
-                <a href="#projects"><i class="fas fa-code-branch"></i> Projects</a>
-                <a href="#experience"><i class="fas fa-briefcase"></i> Experience</a>
-                <a href="#contact"><i class="fas fa-at"></i> Contact</a>
-            </nav>
-
-            <div>
-                <div class="section-label">Stack</div>
-                <div class="skills-grid">
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">Express.js</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">Security</span>
-                    <span class="skill-tag">Helmet</span>
-                    <span class="skill-tag">JWT</span>
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">Docker</span>
-                </div>
-            </div>
-
-            <div>
-                <div class="section-label">Connect</div>
-                <div class="socials">
-                    <a href="https://github.com/JeedyWhyte" target="_blank" rel="noopener noreferrer" title="GitHub"><i
-                            class="fab fa-github"></i></a>
-                    <a href="https://x.com/JeedyWhyte" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i
-                            class="fab fa-twitter"></i></a>
-                    <a href="mailto:bryanaghogho@outlook.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/bryan-jerry-bassey-83a64b2a5/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i
-                            class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-
-            <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Toggle light mode">
-                <div class="toggle-switch" id="toggleSwitch"></div>
-                <span id="themeLabel">Light mode</span>
-            </div>
-
-        </aside>
-
-        <!-- ─── MAIN ─────────────────────────────────────────────── -->
-        <main class="main">
-
-            <!-- Hero -->
-            <section class="hero" id="about">
-                <div class="hero-eyebrow">Available for work</div>
-                <h2 class="hero-title">
-                    Backend<br />
-                    <span class="line2">Engineer</span><br />
-                    <span class="accent-word">&amp; Builder</span>
-                </h2>
-                <p class="hero-bio">
-                    I build the invisible infrastructure that powers great products — secure APIs, resilient databases,
-                    and
-                    systems engineered to scale. Based in Rivers State, Nigeria.
-                </p>
-
-                <div class="terminal">
-                    <div class="terminal-bar">
-                        <span class="dot dot-r"></span>
-                        <span class="dot dot-y"></span>
-                        <span class="dot dot-g"></span>
-                        <span class="terminal-title">~/portfolio — node server.js</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="t-line"><span class="t-prompt">❯</span><span class="t-cmd">GET /api</span></div>
-                        <div class="t-out"><span class="t-key">"developer"</span>: <span class="t-val">"Jerry-Bassey
-                                Bryan"</span>
-                        </div>
-                        <div class="t-out"><span class="t-key">"status"</span>: <span class="t-val">"open to
-                                opportunities"</span>
-                        </div>
-                        <div class="t-out"><span class="t-key">"stack"</span>: <span class="t-val">["Node.js",
-                                "MongoDB",
-                                "Express"]</span></div>
-                        <div class="t-line" style="margin-top:6px"><span class="t-prompt">❯</span><span
-                                class="cursor-blink"></span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Projects -->
-            <section class="section" id="projects">
-                <h2 class="section-heading">Projects</h2>
-                <div class="projects-grid">
-
-                    <div class="project-card featured">
-                        <div>
-                            <div class="card-index">01 / Featured</div>
-                            <div class="card-title">Portfolio Backend Server</div>
-                            <div class="card-desc">Production-ready RESTful API powering this portfolio. Handles contact
-                                form
-                                submissions with MongoDB persistence, rate limiting, and full security middleware stack
-                                deployed on
-                                Render.</div>
-                            <div class="card-tags">
-                                <span class="card-tag">Node.js</span>
-                                <span class="card-tag">Express v5</span>
-                                <span class="card-tag">MongoDB</span>
-                                <span class="card-tag">Helmet</span>
-                                <span class="card-tag">Rate Limit</span>
-                            </div>
-                        </div>
-                        <span class="featured-badge">Live</span>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="card-index">02</div>
-                        <div class="card-title">Student Management API</div>
-                        <div class="card-desc">RESTful API for full CRUD operations on student records. Built with clean
-                            architecture and robust schema validation.</div>
-                        <div class="card-tags">
-                            <span class="card-tag">Node.js</span>
-                            <span class="card-tag">REST</span>
-                            <span class="card-tag">CRUD</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="card-index">03</div>
-                        <div class="card-title">Secure Auth System</div>
-                        <div class="card-desc">Enterprise-grade authentication with bcrypt password hashing, JWT tokens,
-                            and
-                            role-based access control.</div>
-                        <div class="card-tags">
-                            <span class="card-tag">JWT</span>
-                            <span class="card-tag">bcrypt</span>
-                            <span class="card-tag">RBAC</span>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- Experience -->
-            <section class="section" id="experience">
-                <h2 class="section-heading">Experience</h2>
+        <section class="section" id="about">
+            <h2>About</h2>
+            <div class="about">
                 <div>
-                    <div class="exp-item">
-                        <div class="exp-date">2024 — Present</div>
-                        <div>
-                            <div class="exp-role">Backend Developer</div>
-                            <div class="exp-company">Training &amp; Self-directed Projects</div>
-                            <div class="exp-desc">Building production-grade APIs and database systems through intensive
-                                hands-on
-                                projects. Focused on security patterns, scalability, and cloud deployments.</div>
-                        </div>
-                    </div>
-                    <div class="exp-item">
-                        <div class="exp-date">Ongoing</div>
-                        <div>
-                            <div class="exp-role">Open Source Contributor</div>
-                            <div class="exp-company">GitHub / @JeedyWhyte</div>
-                            <div class="exp-desc">Sharing backend projects publicly, iterating on architecture and
-                                security practices
-                                with each new build.</div>
-                        </div>
+                    <p class="lead-text">I'm a backend developer who builds secure APIs and database systems, with a
+                        focus on security patterns, scalability, and cloud deployments.</p>
+                    <div class="terminal">
+                        <div><span class="t-prompt">❯</span> GET /api</div>
+                        <div class="t-out"><span class="t-key">"developer"</span>: "Jerry-Bassey Bryan"</div>
+                        <div class="t-out"><span class="t-key">"status"</span>: "open to opportunities"</div>
+                        <div class="t-out"><span class="t-key">"stack"</span>: ["Node.js", "MongoDB", "Express"]</div>
                     </div>
                 </div>
-            </section>
-
-            <!-- Contact -->
-            <section class="section" id="contact">
-                <h2 class="section-heading">Contact</h2>
-                <div class="contact-grid">
-                    <div class="contact-info">
-                        <p>Have a project in mind or want to collaborate? I'm open to opportunities — feel free to reach
-                            out
-                            directly.</p>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:bryanaghogho@outlook.com">bryanaghogho@outlook.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/JeedyWhyte" target="_blank"
-                                rel="noopener noreferrer">github.com/JeedyWhyte</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-twitter"></i>
-                            <a href="https://x.com/JeedyWhyte" target="_blank" rel="noopener noreferrer">@JeedyWhyte</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-linkedin"></i>
-                            <a href="https://www.linkedin.com/in/bryan-jerry-bassey-83a64b2a5/" target="_blank" rel="noopener noreferrer">linkedin.com/in/bryan-jerry-bassey</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-location-dot"></i>
-                            Rivers State, Nigeria
-                        </div>
+                <dl class="facts">
+                    <div>
+                        <dt>Status</dt>
+                        <dd>Available for work</dd>
                     </div>
-
-                    <div class="contact-form">
-                        <form id="contactForm" novalidate>
-                            <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="name" placeholder="Your name" required
-                                    autocomplete="name" />
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="your@email.com" required
-                                    autocomplete="email" />
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" placeholder="What's on your mind?" required
-                                    rows="5"></textarea>
-                            </div>
-                            <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
-                            <p id="status" role="status" aria-live="polite"></p>
-                        </form>
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Rivers State, Nigeria</dd>
                     </div>
+                    <div>
+                        <dt>Backend</dt>
+                        <dd>Node.js, Express.js, REST APIs</dd>
+                    </div>
+                    <div>
+                        <dt>Databases</dt>
+                        <dd>MongoDB, SQL</dd>
+                    </div>
+                    <div>
+                        <dt>Security</dt>
+                        <dd>Helmet, JWT</dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>Git, Docker</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <h2>Projects</h2>
+            <article class="row lead">
+                <h3>Portfolio Backend Server</h3>
+                <div>
+                    <p>Production-ready RESTful API powering this portfolio. Handles contact form submissions with
+                        MongoDB persistence, rate limiting, and full security middleware stack deployed on Render.</p>
+                    <p class="tech">Live on Render. Node.js, Express v5, MongoDB, Helmet, Rate Limit</p>
                 </div>
-            </section>
+            </article>
+            <article class="row">
+                <h3>Student Management API</h3>
+                <div>
+                    <p>RESTful API for full CRUD operations on student records. Built with clean architecture and robust
+                        schema validation.</p>
+                    <p class="tech">Node.js, REST, CRUD</p>
+                </div>
+            </article>
+            <article class="row">
+                <h3>Secure Auth System</h3>
+                <div>
+                    <p>Enterprise-grade authentication with bcrypt password hashing, JWT tokens, and role-based access
+                        control.</p>
+                    <p class="tech">JWT, bcrypt, RBAC</p>
+                </div>
+            </article>
+            <!-- Filled in by script.js from projects.json -->
+            <div id="repos" hidden>
+                <h3 class="repos-heading">From my GitHub</h3>
+                <div id="repoList"></div>
+            </div>
+            <a class="text-link" href="https://github.com/JeedyWhyte?tab=repositories" target="_blank"
+                rel="noopener noreferrer">All repositories on GitHub</a>
+        </section>
 
-        </main>
-    </div>
+        <section class="section" id="experience">
+            <h2>Experience</h2>
+            <article class="row">
+                <p class="date">2024 — Present</p>
+                <div>
+                    <h3>Backend Developer</h3>
+                    <p class="tech">Training &amp; Self-directed Projects</p>
+                    <p>Building production-grade APIs and database systems through intensive hands-on projects. Focused
+                        on security patterns, scalability, and cloud deployments.</p>
+                </div>
+            </article>
+            <article class="row">
+                <p class="date">Ongoing</p>
+                <div>
+                    <h3>Open Source Contributor</h3>
+                    <p class="tech">GitHub / @JeedyWhyte</p>
+                    <p>Sharing backend projects publicly, iterating on architecture and security practices with each new
+                        build.</p>
+                </div>
+            </article>
+        </section>
 
+        <section class="section" id="contact">
+            <h2>Contact</h2>
+            <div class="contact">
+                <div>
+                    <p>Have a project in mind or want to collaborate? I'm open to opportunities — feel free to reach out
+                        directly.</p>
+                    <ul class="links">
+                        <li><a href="mailto:bryanaghogho@outlook.com">bryanaghogho@outlook.com</a></li>
+                        <li><a href="https://github.com/JeedyWhyte" target="_blank"
+                                rel="noopener noreferrer">github.com/JeedyWhyte</a></li>
+                        <li><a href="https://x.com/JeedyWhyte" target="_blank" rel="noopener noreferrer">@JeedyWhyte on
+                                X</a></li>
+                        <li><a href="https://www.linkedin.com/in/bryan-jerry-bassey-83a64b2a5/" target="_blank"
+                                rel="noopener noreferrer">linkedin.com/in/bryan-jerry-bassey</a></li>
+                    </ul>
+                </div>
+                <form id="contactForm" novalidate>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required maxlength="100" autocomplete="name"
+                            aria-describedby="nameError">
+                        <p class="field-error" id="nameError"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required maxlength="254" autocomplete="email"
+                            aria-describedby="emailError">
+                        <p class="field-error" id="emailError"></p>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required maxlength="2000" rows="5"
+                            aria-describedby="messageError"></textarea>
+                        <p class="field-error" id="messageError"></p>
+                    </div>
+                    <button type="submit" class="btn" id="submitBtn">Send message</button>
+                    <p id="status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="scene.js"></script>
     <script src="script.js"></script>
 </body>
 
