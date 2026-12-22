@@ -1,0 +1,26 @@
+name: Update projects
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # every day at 05:17 UTC
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/update-projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if the list changed
+        run: |
+          git add client/projects.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update projects from GitHub'
+          git push

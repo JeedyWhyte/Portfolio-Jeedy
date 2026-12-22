@@ -1,0 +1,42 @@
+[
+  {
+    "name": "HIBL",
+    "description": "This is a networking program that solves that malleability of IP addresses.",
+    "language": "Go",
+    "code": "https://github.com/JeedyWhyte/HIBL",
+    "live": null,
+    "updated": "2026-10-16"
+  },
+  {
+    "name": "Bulk-Basket",
+    "description": "For the public, Will Update later.",
+    "language": "Kotlin",
+    "code": "https://github.com/JeedyWhyte/Bulk-Basket",
+    "live": null,
+    "updated": "2026-09-09"
+  },
+  {
+    "name": "WeatherApp",
+    "description": "This is a weather app made using python",
+    "language": "Python",
+    "code": "https://github.com/JeedyWhyte/WeatherApp",
+    "live": "https://weatherapp-brus.onrender.com",
+    "updated": "2026-05-26"
+  },
+  {
+    "name": "StudySync",
+    "description": "Backend API for StudySync — a personalized EdTech platform serving Nigerian university students and early-career professionals with AI-generated learning paths, course management, and a study assistant chatbot.",
+    "language": "JavaScript",
+    "code": "https://github.com/JeedyWhyte/StudySync",
+    "live": null,
+    "updated": "2026-04-05"
+  },
+  {
+    "name": "Culmina",
+    "description": "This is the frontend page of the Culmina",
+    "language": "JavaScript",
+    "code": "https://github.com/JeedyWhyte/Culmina",
+    "live": null,
+    "updated": "2026-04-04"
+  }
+]
